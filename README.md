@@ -349,7 +349,7 @@ keep applying the deadzone while gaming, use the **first button in the title bar
 to the notification area (menu bar on macOS) instead of closing it, while **Minimize** sends it to the
 taskbar.
 
-Right-clicking the tray icon gives you: *Open CTRLSuite*, *Enable/Disable deadzone*, *Profiles*, and
+**Double-click** the tray icon to open the window again. Right-clicking it gives you: *Open CTRLSuite*, *Enable/Disable deadzone*, *Profiles*, and
 *Close CTRLSuite*.
 
 Both the X and *Close CTRLSuite* ask **Close CTRLSuite?** first, so the deadzone is not switched off by a slip.

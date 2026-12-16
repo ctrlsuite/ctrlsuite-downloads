@@ -1,6 +1,6 @@
 # CTRLSuite
 
-Standalone desktop app (Electron, macOS and Windows) that gives you the same control over your controller
+Standalone desktop app for Windows that gives you the same control over your controller
 that is usually reserved for drivers: deadzones, LEDs, calibration, polling rate.
 
 ## Installing
@@ -21,6 +21,21 @@ to the other, or update, without losing them.
 > **CTRLSuite asks for administrator permission every time it opens** (a Windows permission prompt). Accept it:
 > HidHide and HIDMaestro (the virtual controller driver), which apply the deadzone to games, both need it.
 
+> **Xbox controllers:** turn the deadzone on first, then open the game. A game that was already open keeps reading the
+> real controller too: close it and open it again.
+
+The interface uses **Microsoft WebView2**, which Windows 11 already has. If the window does not appear on an older
+Windows 10, install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) from Microsoft.
+
+## Where things are
+
+| | |
+|---|---|
+| Installer and zip | [Latest release](https://github.com/ctrlsuite/ctrlsuite-downloads/releases/latest) |
+| `latest.yml`, `.blockmap` | read by the app's own updater: there is no need to download them |
+| Your profiles, themes and settings | `%APPDATA%\CTRLSuite` |
+| License texts | in the app, *Settings → About and licenses* (summary [below](#licenses)) |
+
 ## What you need to download separately
 
 Two features depend on third-party tools you install once:
@@ -35,8 +50,8 @@ pointing it to the right folder — you don't install it manually. The download 
 ## Welcome screen
 
 On first launch, the app shows a prompt to move a stick or press a button. This isn't an aesthetic choice:
-Chromium **hides gamepads until they send something**, to prevent websites from fingerprinting a computer
-by its connected devices. That's why a button press is needed before the app can detect your controller.
+a controller is **not shown to the app until it sends something**. That's why a button press is needed before the app
+can detect your controller.
 
 As soon as the controller responds, the screen disappears. After **2 seconds**, *Continue without
 controller* also appears — the app works fully without one (sticks can be simulated by dragging inside the
@@ -286,7 +301,7 @@ rescan it from Device Manager.
 
 ### Settings
 
-Open from the sidebar or from **Edit → Settings…** (`Ctrl+,`, `Cmd+,` on macOS). It has the language and theme,
+Open from the sidebar or from **Edit → Settings…** (`Ctrl+,`). It has the language and theme,
 the **Startup** option, **Updates**, and **About and licenses**.
 
 **Language.** The app starts in **English** and can be switched to **Italian** from the *Language* menu.
@@ -351,7 +366,7 @@ data. **It never downloads or installs anything without your yes**:
 
 The **X closes the app**, with the usual cleanup (virtual controller removed and device visible again). To
 keep applying the deadzone while gaming, use the **first button in the title bar**, which hides the window
-to the notification area (menu bar on macOS) instead of closing it, while **Minimize** sends it to the
+to the notification area instead of closing it, while **Minimize** sends it to the
 taskbar.
 
 **Double-click** the tray icon to open the window again. Right-clicking it gives you: *Open CTRLSuite*, *Enable/Disable deadzone*, *Profiles*, and
@@ -370,3 +385,17 @@ The icon is **colored in the theme colors** when the deadzone is active (body in
 in primary) and **light gray** when it's off. *Close CTRLSuite* hides the window and icon immediately, then
 removes the virtual controller and makes the hidden device visible again before fully exiting — this usually
 takes less than a second.
+
+## Licenses
+
+CTRLSuite is proprietary: all rights reserved. From 2.0 it is written in Rust and contains these third-party components,
+each under its own license:
+
+- Rust libraries (tao, wry, hidapi and the ones they use): MIT, Apache 2.0 and similar.
+- Microsoft WebView2 loader: BSD. The engine itself is the one already in Windows.
+- .NET runtime, in the virtual controller program: MIT.
+- HIDMaestro © HIDMaestro Contributors: MIT.
+- DualShock Tools © the_al: MIT.
+- Bootstrap and jQuery: MIT. Font Awesome Free: icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
+
+HidHide (Nefarius) and HIDUSBF (SweetLow) are **not** included: they are installed or downloaded separately.

@@ -102,7 +102,8 @@ The chart under the map shows the result as you change it. The custom editor wor
 The **Deadzone in games** card has two buttons: **Enable deadzone** and **Restart controller** (the
 latter with a border and text in the theme's secondary color, to tell it apart from the main action).
 The device to hide from games is chosen **automatically**, by matching the vendor and product ID of the
-controller the app is reading against the devices listed by HidHide.
+controller the app is reading against the devices listed by HidHide. A device you pick yourself is kept while it is
+connected; plug in a different controller instead and the app moves to that one.
 
 The automatic match steps back when it's not sure: with **two identical pads connected** the two are
 indistinguishable by vendor/product ID, and if the controller doesn't appear among HidHide's devices (can
@@ -139,6 +140,10 @@ menu (see [Tray](#tray)). *New* buttons are green, buttons that delete or remove
 Right under *Deadzone* in the sidebar.
 
 Every binding has its own switch.
+
+**Back buttons (DualSense Edge).** *Add binding*, choose **Left back button (DualSense Edge)** or the right one, then what it
+becomes: another controller button (with the deadzone on) or a keyboard key. If the profile saved on the controller already
+gives them a function, the controller may send that too: remove it there, with a PS5 or PlayStation Accessories.
 
 **Mute button → Discord.** *Add binding*, choose **Mute button (DualSense)** as the button (DualSense or DualSense Edge),
 press *Record* and press a combination you never use (for example Ctrl + Alt + M). Then in Discord go to **User Settings →
@@ -325,8 +330,8 @@ still adjust the deadzone live while it's on.
 - It needs the same things as the *Enable deadzone* button: Windows, HidHide installed, and the app running as
   administrator (it asks for that itself when it opens). If something is missing, or the app can't be sure which device to hide from games, a notice says so
   and nothing is switched on.
-- With a PlayStation controller, the very first time you have to press **Enable deadzone** yourself: reading the
-  pad directly needs a permission granted with a click. From the next launch on, the automatic start works.
+- PlayStation controllers work from the first time you plug them in. Only one you took out with **Remove** in *LED lights*
+  needs you to press **Enable deadzone** yourself once.
 - The virtual controller is an Xbox 360 pad by default, which games handle best, so it works even when the game
   opens with the deadzone already on. If you switch **Emulate** to *DualSense*, a game that doesn't know it (Rocket
   League) may ignore it.
